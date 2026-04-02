@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letszu Tours & Travels — Pakistan's Premier Travel House</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #00D4AA;
+    --gold-light: #1AE5BB;
+    --gold-pale: #4EF5D4;
+    --deep: #0A1F2E;
+    --dark: #0F3844;
+    --charcoal: #1A5F6E;
+    --muted: #5A9BA8;
+    --cream: #E8F4F8;
+    --white: #FFFFFF;
+    --ff-display: 'Cormorant Garamond', serif;
+    --ff-body: 'Montserrat', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--ff-body);
+    background: var(--deep);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: linear-gradient(180deg, rgba(10,31,46,0.95) 0%, rgba(10,31,46,0) 100%);
+    backdrop-filter: blur(6px);
+    border-bottom: 0.5px solid rgba(0,212,170,0.2);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .nav-logo span { font-style: italic; color: var(--cream); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(250,246,238,0.7); text-decoration: none;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    background: transparent; border: 0.5px solid var(--gold);
+    color: var(--gold); padding: 0.6rem 1.6rem; cursor: pointer;
+    transition: all 0.3s; font-family: var(--ff-body);
+  }
+  .nav-cta:hover { cursor: pointer; }
+  .nav-cta:hover { background: var(--gold); color: var(--deep); }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background-image: linear-gradient(135deg, rgba(10,31,46,0.65) 0%, rgba(15,56,68,0.65) 50%, rgba(10,31,46,0.65) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=2000&h=1200&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: transparent;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: repeating-linear-gradient(
+      45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%
+    );
+    background-size: 30px 30px;
+  }
+  .hero-mountain {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 45%;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 860px; padding: 0 2rem;
+    animation: heroIn 1.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #00D4AA; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: #00D4AA;
+    box-shadow: 0 0 10px rgba(0,212,170,0.5);
+  }
+  .hero-title {
+    font-family: var(--ff-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 0.95;
+    letter-spacing: -0.01em; margin-bottom: 1rem;
+    color: #E8F4F8;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  }
+  .hero-title em { font-style: italic; color: #00D4AA; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+  .hero-subtitle {
+    font-family: var(--ff-display);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 300; font-style: italic;
+    color: #E8F4F8; margin-bottom: 2.5rem; letter-spacing: 0.03em;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: var(--ff-body);
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    background: #00D4AA; color: #0A1F2E;
+    border: none; padding: 1rem 2.5rem; cursor: pointer;
+    font-weight: 600; transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,212,170,0.3);
+  }
+  .btn-primary:hover {
+    cursor: pointer;
+    background: #1AE5BB;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,212,170,0.5);
+  }
+  .btn-outline {
+    font-family: var(--ff-body);
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    background: transparent; color: #E8F4F8;
+    border: 2px solid #00D4AA; padding: 1rem 2.5rem; cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .btn-outline:hover {
+    cursor: pointer;
+    border-color: #1AE5BB;
+    color: #1AE5BB;
+    background: rgba(0,212,170,0.1);
+    box-shadow: 0 0 15px rgba(0,212,170,0.3);
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: float 2.5s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-6px)} }
+  .scroll-indicator span {
+    font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(250,246,238,0.4);
+  }
+  .scroll-line {
+    width: 0.5px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #00D4AA; margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem;
+    color: #E8F4F8;
+  }
+  .section-title em { font-style: italic; color: #00D4AA; }
+  .section-body {
+    font-size: 0.85rem; line-height: 1.9; color: var(--muted);
+    max-width: 540px;
+  }
+
+  /* ABOUT */
+  .about {
+    background-image: linear-gradient(135deg, rgba(10,31,46,0.8) 0%, rgba(15,56,68,0.8) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 3/4; max-height: 560px;
+  }
+  .about-card {
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, rgba(10,31,46,0.8) 0%, rgba(15,56,68,0.8) 100%);
+    border: 0.5px solid rgba(0,212,170,0.2);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .about-card svg { width: 80%; height: 80%; opacity: 0.25; }
+  .about-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 120px; height: 120px;
+    background: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--deep);
+  }
+  .about-badge strong { font-size: 2rem; font-weight: 600; line-height: 1; }
+  .about-badge span { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem;
+  }
+  .stat-item { border-left: 0.5px solid rgba(0,212,170,0.3); padding-left: 1.2rem; }
+  .stat-number {
+    font-family: var(--ff-display);
+    font-size: 2.5rem; font-weight: 600; color: #00D4AA; line-height: 1;
+    text-shadow: 0 0 10px rgba(0,212,170,0.3);
+  }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+  /* DESTINATIONS */
+  .destinations { background: var(--deep); }
+  .dest-header {
+    max-width: 1200px; margin: 0 auto 4rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .dest-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+  }
+  .dest-card {
+    position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer;
+    background: var(--charcoal);
+    background-size: cover;
+    background-position: center;
+  }
+  .dest-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .dest-card-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    background-size: cover;
+    background-position: center;
+  }
+  .dest-card:hover .dest-card-bg { transform: scale(1.06); }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,31,46,0.9) 0%, transparent 50%);
+  }
+  .dest-info {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 1.8rem;
+  }
+  .dest-region { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: #00D4AA; margin-bottom: 0.4rem; font-weight: 600; }
+  .dest-name { font-family: var(--ff-display); font-size: 1.6rem; font-weight: 300; }
+  .dest-price { font-size: 0.7rem; color: var(--muted); margin-top: 0.4rem; }
+
+  /* EXPERIENCES */
+  .experiences {
+    background-image: linear-gradient(135deg, rgba(10,31,46,0.85) 0%, rgba(15,56,68,0.85) 100%), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&h=1080&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .exp-grid {
+    max-width: 1200px; margin: 3rem auto 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .exp-card {
+    padding: 2.5rem 1.8rem;
+    border: 0.5px solid rgba(0,212,170,0.2);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+    background: rgba(15,56,68,0.5);
+    backdrop-filter: blur(8px);
+  }
+  .exp-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 0.5px; background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .exp-card:hover { border-color: rgba(0,212,170,0.5); }
+  .exp-card:hover::before { width: 100%; }
+  .exp-icon {
+    width: 48px; height: 48px; margin-bottom: 1.5rem;
+    color: #00D4AA;
+    filter: drop-shadow(0 0 8px rgba(0,212,170,0.4));
+  }
+  .exp-title { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem; }
+  .exp-desc { font-size: 0.75rem; line-height: 1.8; color: var(--muted); }
+
+  /* TOURS */
+  .tours {
+    background-image: linear-gradient(135deg, rgba(10,31,46,0.85) 0%, rgba(15,56,68,0.85) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .tours-inner { max-width: 1200px; margin: 0 auto; }
+  .tours-header { margin-bottom: 3.5rem; display: flex; justify-content: space-between; align-items: flex-end; }
+  .tour-list { display: flex; flex-direction: column; gap: 0; }
+  .tour-item {
+    display: grid; grid-template-columns: 60px 2fr 1fr 1fr auto;
+    align-items: center; gap: 2rem;
+    padding: 2rem 0; border-bottom: 0.5px solid rgba(0,212,170,0.1);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .tour-item:hover { cursor: pointer; }
+  .tour-item:hover { padding-left: 1rem; }
+  .tour-num { font-family: var(--ff-display); font-size: 1rem; color: #00D4AA; font-weight: 600; opacity: 0.8; }
+  .tour-name { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 300; }
+  .tour-sub { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.25rem; }
+  .tour-duration, .tour-group { font-size: 0.7rem; color: var(--muted); }
+  .tour-price { font-family: var(--ff-display); font-size: 1.4rem; color: #00D4AA; text-align: right; font-weight: 600; }
+  .tour-price small { display: block; font-size: 0.6rem; font-family: var(--ff-body); letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .tour-arrow { color: #00D4AA; opacity: 0; transition: opacity 0.3s; font-size: 1.2rem; font-weight: bold; }
+  .tour-item:hover .tour-arrow { opacity: 1; }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background-image: linear-gradient(135deg, rgba(10,31,46,0.88) 0%, rgba(15,56,68,0.88) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative; overflow: hidden;
+  }
+  .test-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+  .test-quote {
+    font-family: var(--ff-display);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 300; font-style: italic; line-height: 1.5;
+    margin: 1.5rem 0;
+  }
+  .test-author { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: #00D4AA; font-weight: 600; }
+  .test-stars { color: #00D4AA; font-size: 0.9rem; letter-spacing: 0.3rem; margin-bottom: 1.5rem; }
+  .test-bg-text {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-family: var(--ff-display); font-size: 20rem; font-weight: 600;
+    color: rgba(201,168,76,0.03); pointer-events: none; white-space: nowrap;
+  }
+
+  /* CONTACT */
+  .contact {
+    background-image: linear-gradient(135deg, rgba(10,31,46,0.85) 0%, rgba(15,56,68,0.85) 100%), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(0,212,170,0.05); border: 0.5px solid rgba(0,212,170,0.2);
+    color: var(--cream); padding: 0.9rem 1rem;
+    font-family: var(--ff-body); font-size: 0.82rem;
+    outline: none; transition: border-color 0.3s; resize: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-select option { background: var(--dark); }
+  .contact-info { padding-top: 1rem; }
+  .info-block { margin-bottom: 2.5rem; }
+  .info-label { font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase; color: #00D4AA; margin-bottom: 0.6rem; font-weight: 600; }
+  .info-value { font-size: 0.9rem; color: var(--cream); line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: rgba(10,31,46,0.95);
+    border-top: 2px solid #00D4AA;
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-size: 1.5rem; font-weight: 300; color: var(--gold); letter-spacing: 0.1em;
+  }
+  .footer-copy { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+  .footer-social { display: flex; gap: 1.5rem; }
+  .footer-social a {
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-social a:hover { color: var(--gold); }
+
+  .gold-divider {
+    width: 60px; height: 0.5px; background: #00D4AA; margin: 1.5rem 0;
+  }
+
+  @media (max-width: 900px) {
+    section { padding: 5rem 2rem; }
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .dest-grid { grid-template-columns: 1fr 1fr; }
+    .dest-card:first-child { grid-row: auto; }
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+    .tour-item { grid-template-columns: 40px 1fr auto; }
+    .tour-duration, .tour-group { display: none; }
+    footer { flex-direction: column; text-align: center; padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Letszu <span>Tours</span></a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#tours">Tours</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-mountain">
+    <svg width="100%" height="100%" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Wave Animation Background -->
+      <defs>
+        <style>
+          @keyframes wave1 { 0%, 100% { d: path('M 0,150 Q 360,100 720,150 T 1440,150 L 1440,300 L 0,300 Z'); } 50% { d: path('M 0,120 Q 360,180 720,120 T 1440,120 L 1440,300 L 0,300 Z'); } }
+          @keyframes wave2 { 0%, 100% { d: path('M 0,180 Q 360,130 720,180 T 1440,180 L 1440,300 L 0,300 Z'); } 50% { d: path('M 0,150 Q 360,210 720,150 T 1440,150 L 1440,300 L 0,300 Z'); } }
+          .wave1 { animation: wave1 8s ease-in-out infinite; }
+          .wave2 { animation: wave2 10s ease-in-out infinite; }
+        </style>
+      </defs>
+      <!-- Animated Waves -->
+      <path class="wave2" d="M 0,180 Q 360,130 720,180 T 1440,180 L 1440,300 L 0,300 Z" fill="rgba(0,212,170,0.1)" />
+      <path class="wave1" d="M 0,150 Q 360,100 720,150 T 1440,150 L 1440,300 L 0,300 Z" fill="rgba(0,212,170,0.15)" />
+      <path d="M 0,200 L 1440,200 L 1440,300 L 0,300 Z" fill="rgba(0,212,170,0.08)" />
+      <!-- Accent Circles -->
+      <circle cx="360" cy="120" r="8" fill="rgba(0,212,170,0.3)" />
+      <circle cx="720" cy="140" r="6" fill="rgba(0,212,170,0.25)" />
+      <circle cx="1080" cy="110" r="7" fill="rgba(0,212,170,0.28)" />
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Pakistan's Premier Travel House</div>
+    <h1 class="hero-title">
+      Discover the<br><em>Soul of Pakistan</em>
+    </h1>
+    <p class="hero-subtitle">Where every journey is a masterpiece, curated for the discerning traveller</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">Explore Destinations</button>
+      <button class="btn-outline" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">View Packages</button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-card" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=750&fit=crop'); background-size: cover; background-position: center;">
+        <div class="about-badge" style="position: absolute; bottom: -1.5rem; right: -1.5rem; width: 140px; height: 140px; background: linear-gradient(135deg, #00D4AA 0%, #1AE5BB 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #0A1F2E; border-radius: 50%; box-shadow: 0 8px 25px rgba(0,212,170,0.4);">
+          <strong style="font-size: 2.5rem; font-weight: 700; line-height: 1;">5+</strong>
+          <span style="font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.25rem; font-weight: 600;">Years</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-eyebrow">Our Heritage</div>
+      <h2 class="section-title">Born from the <em>Heart of Kumrat</em></h2>
+      <div class="gold-divider"></div>
+      <p class="section-body">
+        Founded in June 2020 by a native of the enchanting Kumrat Valley, Letszu Tours &amp; Travels was born from a deep reverence for Pakistan's breathtaking landscapes. We believe that the tranquility of nature deserves to be experienced by all, and every journey we craft carries the soul of these magnificent lands.
+      </p>
+      <p class="section-body" style="margin-top:1rem;">
+        From the northern peaks of Kumrat and Swat to the ancient streets of Lahore and Peshawar — we are your trusted companions in exploration.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-number">2K+</div>
+          <div class="stat-label">Happy Travellers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Destinations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Guided Tours</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">5★</div>
+          <div class="stat-label">Client Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="dest-header">
+    <div>
+      <div class="section-eyebrow">Where We Take You</div>
+      <h2 class="section-title">Iconic <em>Destinations</em></h2>
+    </div>
+    <button class="btn-outline" style="white-space:nowrap">All Destinations</button>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-card-bg" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=800&fit=crop'); inset:0; position:absolute; background-size: cover; background-position: center;">
+      </div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">KPK · Northern Pakistan</div>
+        <div class="dest-name">Kumrat Valley</div>
+        <div class="dest-price">From PKR 18,000 / person</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-bg" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=800&fit=crop'); inset:0; position:absolute; background-size: cover; background-position: center bottom;">
+      </div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">KPK · Swat District</div>
+        <div class="dest-name">Swat Valley</div>
+        <div class="dest-price">From PKR 15,000 / person</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-bg" style="background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=800&fit=crop'); inset:0; position:absolute; background-size: cover; background-position: center;">
+      </div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">Punjab · Historic City</div>
+        <div class="dest-name">Lahore Heritage</div>
+        <div class="dest-price">From PKR 12,000 / person</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-bg" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&h=800&fit=crop'); inset:0; position:absolute; background-size: cover; background-position: center;">
+      </div>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">KPK · Mountain Lake</div>
+        <div class="dest-name">Saiful Muluk</div>
+        <div class="dest-price">From PKR 20,000 / person</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences" id="experiences">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div style="text-align:center; max-width:600px; margin:0 auto 1rem;">
+      <div class="section-eyebrow" style="color: #00D4AA;">What We Offer</div>
+      <h2 class="section-title">Curated <em>Experiences</em></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="24,4 38,28 10,28" stroke="currentColor" stroke-width="1" fill="none"/>
+          <polygon points="14,22 30,34 -2,34" transform="translate(10,6)" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.5"/>
+          <line x1="24" y1="28" x2="24" y2="44" stroke="currentColor" stroke-width="0.8"/>
+          <line x1="14" y1="44" x2="34" y2="44" stroke="currentColor" stroke-width="0.8"/>
+        </svg>
+        <div class="exp-title">Mountain Treks</div>
+        <div class="exp-desc">Guided expeditions to the highest passes of KPK. Expert mountaineers lead every step of your ascent.</div>
+      </div>
+      <div class="exp-card">
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="16" width="32" height="22" rx="2" stroke="currentColor" stroke-width="1" fill="none"/>
+          <path d="M16 16 V12 C16 9.8 17.8 8 20 8 H28 C30.2 8 32 9.8 32 12 V16" stroke="currentColor" stroke-width="1" fill="none"/>
+          <circle cx="24" cy="27" r="5" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <line x1="24" y1="22" x2="24" y2="32" stroke="currentColor" stroke-width="0.5"/>
+          <line x1="19" y1="27" x2="29" y2="27" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+        <div class="exp-title">Cultural Tours</div>
+        <div class="exp-desc">Immerse in the rich Pashtun heritage, ancient bazaars, and living traditions of Peshawar and beyond.</div>
+      </div>
+      <div class="exp-card">
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="20" r="10" stroke="currentColor" stroke-width="1" fill="none"/>
+          <path d="M24 30 L20 44 L24 40 L28 44 Z" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <line x1="8" y1="20" x2="14" y2="20" stroke="currentColor" stroke-width="0.8"/>
+          <line x1="34" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="0.8"/>
+          <line x1="24" y1="6" x2="24" y2="10" stroke="currentColor" stroke-width="0.8"/>
+        </svg>
+        <div class="exp-title">Scenic Drives</div>
+        <div class="exp-desc">Luxury coach journeys along the Karakoram Highway and Malakand Pass — breathtaking at every turn.</div>
+      </div>
+      <div class="exp-card">
+        <svg class="exp-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 36 Q16 16 24 20 Q32 24 40 8" stroke="currentColor" stroke-width="1" fill="none"/>
+          <circle cx="8" cy="36" r="2.5" fill="currentColor"/>
+          <circle cx="40" cy="8" r="2.5" fill="currentColor"/>
+          <circle cx="24" cy="20" r="2" stroke="currentColor" stroke-width="0.8" fill="none"/>
+          <path d="M20 30 Q24 26 28 30 Q24 34 20 30" stroke="currentColor" stroke-width="0.7" fill="none"/>
+        </svg>
+        <div class="exp-title">Adventure Camps</div>
+        <div class="exp-desc">Riverside glamping and forest camps with bonfires, stargazing, and the sounds of wild Pakistan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section class="tours" id="tours">
+  <div class="tours-inner">
+    <div class="tours-header">
+      <div>
+        <div class="section-eyebrow">Curated Packages</div>
+        <h2 class="section-title">Signature <em>Tours</em></h2>
+      </div>
+      <button class="btn-outline">All Packages</button>
+    </div>
+    <div class="tour-list">
+      <div class="tour-item">
+        <div class="tour-num">01</div>
+        <div>
+          <div class="tour-name">Kumrat Valley Expedition</div>
+          <div class="tour-sub">KPK · Dir Upper · Forest & Meadows</div>
+        </div>
+        <div class="tour-duration">5 Days / 4 Nights</div>
+        <div class="tour-group">Group up to 15</div>
+        <div class="tour-price">PKR 22,000 <small>per person</small></div>
+        <div class="tour-arrow">→</div>
+      </div>
+      <div class="tour-item">
+        <div class="tour-num">02</div>
+        <div>
+          <div class="tour-name">Swat Valley Grand Tour</div>
+          <div class="tour-sub">KPK · Mingora · Madyan · Bahrain</div>
+        </div>
+        <div class="tour-duration">4 Days / 3 Nights</div>
+        <div class="tour-group">Group up to 20</div>
+        <div class="tour-price">PKR 16,500 <small>per person</small></div>
+        <div class="tour-arrow">→</div>
+      </div>
+      <div class="tour-item">
+        <div class="tour-num">03</div>
+        <div>
+          <div class="tour-name">Lahore Cultural Immersion</div>
+          <div class="tour-sub">Punjab · Lahore Fort · Shalimar · Badshahi</div>
+        </div>
+        <div class="tour-duration">3 Days / 2 Nights</div>
+        <div class="tour-group">Group up to 25</div>
+        <div class="tour-price">PKR 13,000 <small>per person</small></div>
+        <div class="tour-arrow">→</div>
+      </div>
+      <div class="tour-item">
+        <div class="tour-num">04</div>
+        <div>
+          <div class="tour-name">Lake Saiful Muluk & Naran</div>
+          <div class="tour-sub">KPK · Kaghan Valley · Fairy Meadows</div>
+        </div>
+        <div class="tour-duration">6 Days / 5 Nights</div>
+        <div class="tour-group">Group up to 12</div>
+        <div class="tour-price">PKR 28,000 <small>per person</small></div>
+        <div class="tour-arrow">→</div>
+      </div>
+      <div class="tour-item">
+        <div class="tour-num">05</div>
+        <div>
+          <div class="tour-name">Peshawar Heritage Walk</div>
+          <div class="tour-sub">KPK · Qissa Khawani · Khyber Pass · Museum</div>
+        </div>
+        <div class="tour-duration">2 Days / 1 Night</div>
+        <div class="tour-group">Group up to 30</div>
+        <div class="tour-price">PKR 9,500 <small>per person</small></div>
+        <div class="tour-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="test-bg-text">"</div>
+  <div class="test-inner">
+    <div class="section-eyebrow">Client Voices</div>
+    <div class="test-stars">★ ★ ★ ★ ★</div>
+    <blockquote class="test-quote">
+      "Letszu gave us more than a tour — they gave us a memory that will last a lifetime. The mountains, the people, the care in every detail. Absolutely world-class."
+    </blockquote>
+    <div class="test-author">— Ahmed & Sana Malik, Lahore</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-eyebrow">Get in Touch</div>
+      <h2 class="section-title">Plan Your <em>Perfect Journey</em></h2>
+      <div class="gold-divider"></div>
+      <p class="section-body">Let our travel specialists craft a bespoke experience tailored to your desires. Every journey begins with a conversation.</p>
+      <div style="margin-top:3rem;">
+        <div class="info-block">
+          <div class="info-label">Based In</div>
+          <div class="info-value">Peshawar, Khyber Pakhtunkhwa, Pakistan</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Social Media</div>
+          <div class="info-value">@letszutoursandtravels</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Founded</div>
+          <div class="info-value">June 2020 · Born in Kumrat Valley</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / WhatsApp</label>
+        <input class="form-input" type="tel" placeholder="+92 ...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination of Interest</label>
+        <select class="form-select">
+          <option value="">Select a destination</option>
+          <option>Kumrat Valley</option>
+          <option>Swat Valley</option>
+          <option>Lahore Heritage</option>
+          <option>Saiful Muluk & Naran</option>
+          <option>Peshawar</option>
+          <option>Custom Itinerary</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Message</label>
+        <textarea class="form-textarea" rows="4" placeholder="Tell us about your dream trip..."></textarea>
+      </div>
+      <button class="btn-primary" style="margin-top:0.5rem; align-self:flex-start; padding:1.1rem 3rem;">
+        Send Enquiry
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Letszu Tours &amp; Travels</div>
+  <div class="footer-copy">© 2025 Letszu Tours &amp; Travels · Peshawar, Pakistan · All rights reserved</div>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/letszutoursandtravels/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/letszutoursandtravels/" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@letszu_tours_and_travels" target="_blank">TikTok</a>
+    <a href="#">WhatsApp</a>
+  </div>
+</footer>
+
+</body>
+</html>
